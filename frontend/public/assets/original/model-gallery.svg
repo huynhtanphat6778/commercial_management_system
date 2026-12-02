@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1138">
+<defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#b78362"/><stop offset="1" stop-color="#8b5d43"/></linearGradient><linearGradient id="white" x2="1"><stop stop-color="#eceae4"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d9d7d1"/></linearGradient><linearGradient id="jeans" x2="1"><stop stop-color="#9eaaa7"/><stop offset=".5" stop-color="#c8cecc"/><stop offset="1" stop-color="#8e9a98"/></linearGradient></defs>
+<rect width="640" height="1138" fill="#f7f5f0"/>
+<ellipse cx="320" cy="1098" rx="240" ry="28" fill="#bdb4a6" opacity=".28"/>
+<ellipse cx="320" cy="182" rx="74" ry="84" fill="url(#skin)"/>
+<path d="M242 160c8-82 66-112 122-82 36 18 50 58 35 105-20-34-54-53-100-53-24 0-43 10-57 30Z" fill="#1f1d1a"/>
+<path d="M252 238c26 28 98 30 124 0l18 98H238Z" fill="url(#skin)"/>
+<path d="M182 302c50-30 92-42 138-42 54 0 104 15 144 44l-52 340H230Z" fill="url(#white)" stroke="#d1cfc8" stroke-width="8"/>
+<path d="M208 322c-42 90-60 186-72 280l52 18 78-222M432 322c44 88 66 182 80 280l-52 18-82-220" fill="url(#skin)"/>
+<path d="M230 630h180l52 340-110 4-32-220-34 220-110-4Z" fill="url(#jeans)" stroke="#87938f" stroke-width="9"/>
+<path d="M186 958h100l20 42-10 76H172l-12-78Z" fill="#f5f5ef" stroke="#bbb8af" stroke-width="8"/><path d="M354 958h100l16 42 16 76H340l-14-78Z" fill="#f5f5ef" stroke="#bbb8af" stroke-width="8"/>
+<path d="M162 1068h148v32H172c-12 0-18-15-10-32ZM340 1068h148l10 32H350Z" fill="#4a4a46"/>
+</svg>

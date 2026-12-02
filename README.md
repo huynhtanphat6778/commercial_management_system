@@ -33,6 +33,10 @@ docker-compose.yml   SQL Server 2022 cho môi trường phát triển
 
 Xem [`docs/HUONG_DAN_VSCODE.md`](docs/HUONG_DAN_VSCODE.md).
 
+## Ứng dụng Flask/SQLite bổ sung
+
+Phiên bản cửa hàng Flask độc lập được đặt tại [`flask_app/`](flask_app/), theo yêu cầu bổ sung về phân quyền customer/employee/manager, bán hàng và nghỉ phép. Cài đặt và chạy theo hướng dẫn trong [`flask_app/README.md`](flask_app/README.md). Hệ thống React/Express/SQL Server hiện có vẫn ở nguyên vị trí.
+
 ## Trạng thái
 
 | Task | Trạng thái |

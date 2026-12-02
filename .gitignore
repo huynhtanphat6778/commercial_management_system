@@ -1,11 +1,17 @@
 node_modules/
+.venv/
 dist/
 build/
 .env
 .env.*
 !.env.example
 *.log
+*.py[cod]
+*.tsbuildinfo
 .DS_Store
+__pycache__/
 coverage/
+flask_app/instance/
+flask_app/.venv/
 .vscode/*
 !.vscode/extensions.json

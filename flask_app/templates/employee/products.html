@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block content %}
+<span class="eyebrow">PRODUCT WORKSPACE</span><h1>Quản lý sản phẩm</h1>
+<p class="muted">Nhân viên có thể tạo, cập nhật thông tin, tồn kho và ẩn sản phẩm. Giá bán và danh mục do quản lý kiểm soát.</p>
+<form method="post" enctype="multipart/form-data" class="panel stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="create">
+  <h2>Thêm sản phẩm</h2><div class="row"><label>Tên sản phẩm<input name="name" maxlength="200" required></label><label>SKU<input name="sku" maxlength="80" required></label><label>Danh mục<select name="category_id" required>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label></div>
+  <div class="row"><label>Tồn ban đầu<input type="number" name="stock" min="0" value="0" required></label><label>Ngưỡng cảnh báo<input type="number" name="low_stock_threshold" min="0" value="5"></label><label>Ảnh sản phẩm<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label></div>
+  <label>Mô tả<textarea name="description" maxlength="4000"></textarea></label><button class="button">Tạo sản phẩm ẩn</button>
+</form>
+<h2>Sản phẩm hiện có</h2>
+{% for p in products %}
+<form method="post" enctype="multipart/form-data" class="panel stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ p.id }}">
+  <div class="row"><label>Tên<input name="name" value="{{ p.name }}" maxlength="200" required></label><label>SKU<input name="sku" value="{{ p.sku }}" maxlength="80" required></label><label>Danh mục<input value="{{ p.category }}" disabled></label></div>
+  <div class="row"><label>Giá bán · quản lý cập nhật<input value="{{ money(p.price) }}" disabled></label><label>Tồn kho<input type="number" name="stock" min="0" value="{{ p.stock }}" required></label><label>Ngưỡng cảnh báo<input type="number" name="low_stock_threshold" min="0" value="{{ p.low_stock_threshold }}"></label></div>
+  <label>Lý do thay đổi tồn kho<input name="stock_reason" maxlength="300" placeholder="Ghi khi thay đổi tồn kho"></label>
+  <label>Mô tả<textarea name="description" maxlength="4000">{{ p.description }}</textarea></label><label>Thay ảnh<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label>
+  <label class="row"><input type="checkbox" name="active" value="1" {{ 'checked' if p.active }}> Đang mở bán{% if p.price<=0 %} · cần quản lý đặt giá trước{% endif %}</label>
+  <div class="actions"><button class="button">Lưu thay đổi</button><button class="small-button" name="action" value="hide" formnovalidate>Ẩn sản phẩm</button></div>
+</form>
+{% else %}<p>Chưa có sản phẩm.</p>{% endfor %}
+{% endblock %}

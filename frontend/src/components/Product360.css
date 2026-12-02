@@ -1,0 +1,107 @@
+.product360 {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.product360-viewer {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 520px;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #d8d3cc;
+  border-radius: 0.5rem;
+  background: #eee8de;
+  user-select: none;
+}
+
+.product360-viewer--interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.product360-viewer--dragging {
+  cursor: grabbing;
+}
+
+.product360-viewer:focus-visible {
+  outline: 2px solid #a4866b;
+  outline-offset: 2px;
+}
+
+.product360-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.product360-hint,
+.product360-message {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  transform: translateX(-50%);
+  border: 1px solid #d8d3cc;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  padding: 0.5rem 0.875rem;
+  color: #77716b;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.product360-message {
+  position: static;
+  transform: none;
+  border-radius: 0.5rem;
+  line-height: 1.5;
+}
+
+.product360-message--error {
+  color: #8d3e34;
+}
+
+.product360-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.product360-controls button {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d8d3cc;
+  border-radius: 999px;
+  background: #fff;
+  color: #292623;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product360-controls button:hover {
+  background: #e9dfd2;
+}
+
+.product360-controls button:focus-visible {
+  outline: 2px solid #a4866b;
+  outline-offset: 2px;
+}
+
+.product360-progress {
+  margin-top: 0.75rem;
+  color: #77716b;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .product360-viewer {
+    min-height: 0;
+  }
+}
